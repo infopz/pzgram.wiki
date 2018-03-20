@@ -18,7 +18,6 @@ Per aggiungere un comando al bot, bisogna creare la funzione che verra' richiama
 La funzione puo ricevere questi parametri:
 * **message**: Oggetto contentente tutti i dettagli del messaggio
 * **chat**:  Oggetto che rappresenta la chat di provenienza
-* **args**: Parametri passati al comando, come lista (es. `/comando arg1 arg2`)
 * **bot**: Oggetto che rappresenta il bot stesso
 
 
@@ -70,23 +69,6 @@ bot.set_timers(3600: is_alive)
 ```
 In questo esempio il bot ogni ora invia un messaggio alla chat specificata dicendo che e' ancora online.
 
-## Oggetti Message e Chat
-### Message
-`Message` e' l'oggetto che rappresenta un messaggio e tutto cio che ne riguarda (chat di provenienza, utente, data, etc..)
-
-I parametri principali di `message` sono:
-* **type**: Tipo del messaggio (es. text, photo, sticker, location, etc..)
-* **sender**: Oggetto User rappresentante l'utente che ha inviato il messaggio
-* **chat**: Oggetto chat rappresentante la chat di provenienza
-* **date**: Oggetto DateTime rappresentate la data e l'ora di invio del messaggio
-
-A seconda del tipo del messaggio, il suo contenuto potrebbe cambiare, vedi la [guida ai bot](https://core.telegram.org/bots/api#message) per vedere tutti i possibili attributi
-
-Per ora, l'unico metodo dell'oggetto `Message` e' `reply`, che invia la stringa passata come parametro, come risposta al messaggio rappresentato.
-
-### Chat
-L'oggetto `chat` rappresenta una chat di telegram, che puo essere sia un gruppo che la chat con un utente singolo.
-
 ## Tastiera Personalizzata
 Per inviare insieme a un messaggio la tastiera personalizzata bisogna fare un array di array. Il ogni array inserito in quello piu grande rappresenta una riga, e andranno riempiti con delle stringhe.
 Esempio
@@ -109,3 +91,41 @@ arr = [["Button1", "Button2"], ["Button3"]]
 keyboard = pzgram.create_keyboard(arr, one_time=True)
 chat.send("Spingi un pulsante", reply_markup=keyboard)
 ```
+
+# Oggetti
+Per tutti gli oggetti qui rappresentati i loro attributi e i parametri dei metodi potrebbero cambiare in base al tipo di dato e ai dati forniti da telegram, si consiglia una visione delle [API ufficiali di telegram](https://core.telegram.org/bots/api#available-types) per maggiori chiarimenti e dettagli
+## Message
+`Message` e' l'oggetto che rappresenta un messaggio e tutto cio che ne riguarda (chat di provenienza, utente, data, etc..)
+
+I parametri principali di `message` sono:
+* **type**: Tipo del messaggio (es. text, photo, sticker, location, etc..)
+* **sender**: Oggetto User rappresentante l'utente che ha inviato il messaggio
+* **chat**: Oggetto Chat rappresentante la chat di provenienza
+* **date**: Numero intero rappresentate la data e l'ora di invio del messaggio (Come [Unix Epoch Time](https://it.wikipedia.org/wiki/Tempo_(Unix)))
+
+Gli attributi che non verranno forniti da Telegram saranno comunque presente ma impostati come None.
+
+I metodi attualmente disponibili sono:
+* **reply** (con varianti per tipo di dato da inviare): invia un messaggio in risposta al messaggio precedente
+* **forward**: richiede un parametro `chat_id` e inoltrera' il messaggio che rappresenta a quella chat
+* **delete**: elimina il messaggio rappresentato (Si possono eliminare solamente i messaggi che invia il bot)
+
+## Chat
+L'oggetto `Chat` rappresenta una chat di telegram, che puo essere sia un gruppo che la chat con un utente singolo.
+
+I metodi disponibili sono:
+* **send** (con varianti per tipo di messaggio): invia un messaggio alla chat
+* **forward_message**: richiede il `message_id` del messaggio da inoltrare e il `chat_id` della chat che dovra' ricevere il messaggio inoltrato
+* **delete_message**: richiede un `message_id` ed elimina quel messaggio
+
+## User
+L'oggetto `User` rappresenta un utente di telegram.
+
+I metodi disponibili sono:
+* **send** (con varianti per tipo di messaggio): invia un messaggio all'utente
+* **get_profile_photos**: ritorna una lista di liste di foto del profilo di quell'utente. Vedi `Photo`
+
+## Photo, Video, Audio, Voice, VideoNote e Document
+Rappresentano i corrispettivi oggetti se inviati in un messaggio
+
+Per tutti questi oggetti l'unico metodo disponibile e' `save`, al quale va passato un percorso di un file che verra' creato e dove verra' salvato l'oggetto
