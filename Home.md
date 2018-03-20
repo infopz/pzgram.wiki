@@ -70,7 +70,7 @@ bot.set_timers(3600: is_alive)
 In questo esempio il bot ogni ora invia un messaggio alla chat specificata dicendo che e' ancora online.
 
 ## Tastiera Personalizzata
-Per inviare insieme a un messaggio la tastiera personalizzata bisogna fare un array di array. Il ogni array inserito in quello piu grande rappresenta una riga, e andranno riempiti con delle stringhe.
+Per inviare insieme a un messaggio la tastiera personalizzata bisogna fare un array di array. Ogni array inserito in quello piu grande rappresenta una riga, e andranno riempiti con delle stringhe.
 Esempio
 ```
 keyboard = [["Button1", "Button2"], ["Button3"]]
@@ -83,7 +83,7 @@ Una volta creato l'array, bisognera' passarla alla funzione `pzgram.create_keybo
 * one_time: Bool (default: False) Dice se la tastiera' scoparira' dopo aver spinto un bottone
 * resize: Bool (default: True) Riduce la grandezza dei pulsanti al minimo (Per evitare di avere una tastiera che occupi meta' schermo)
 
-Una volta preso l'oggetto creato dalla funzione si potra' passare al `chat.send()` come parametro `reply_markup`
+Una volta preso l'oggetto creato dalla funzione si potra' passare al `chat.send()` o ad un'altro metodo di invio messaggi, come parametro `reply_markup`
 
 Esempio Completo:
 ```python
