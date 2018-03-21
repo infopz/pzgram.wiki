@@ -39,7 +39,7 @@ pzGram offre anche altre funzioni che possono essere collegate al bot, che verra
 * **startFunc**: Funzione che viene eseguita all'avvio del bot
 * **endFunc**: Funzione che viene richiamata alla chiusura del programma
 * **processAll**: Funzione che riceve tutti i messaggi e che puo essere utilizzata per fare operazioni su di essi
-* **processMessage*: Funzione che riceve i messaggi che non sono comandi, e che quindi hanno richiamato la loro funzione
+* **processMessage**: Funzione che riceve i messaggi che non sono comandi, e che quindi hanno richiamato la loro funzione
 
 `processMessage` e `processAll` possono ricevere gli stessi parametri dei comandi, invece `startFunc` e `endFunc` possono ricevere solamente `bot`.
 
